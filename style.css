@@ -1,0 +1,173 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(145deg, #1a1a1a, #2b2b2b);
+    position: relative;
+}
+
+.hero {
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 2.5vh; /* 🔥 요소 간 간격 자동 유지 */
+}
+
+.headline {
+    font-size: 2.6vw;
+    color: #e2e8ee;
+    text-align: center;
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cloud-main svg {
+  pointer-events: none;
+}
+
+.headline.hide {
+    opacity: 0;
+    transform: translateY(-20px);
+    filter: blur(4px);
+}
+
+.cloud-wrapper {
+    position: relative;
+    width: 100%;
+    height: 35vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cloud {
+    position: absolute;
+    transition: all 0.4s ease;
+}
+
+.cloud svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 6px rgba(95, 191, 255, 0.4));
+}
+
+.cloud path {
+    fill: #2a6f96;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 중앙 (파란 구름 강조) */
+.cloud-main path {
+    stroke: url(#cloudGradient1);
+    filter: brightness(1.1);
+}
+
+/* 양쪽 큰 구름 (조금 더 어둡게) */
+.cloud-left path {
+    stroke: url(#cloudGradient2);
+    opacity: 0.9;
+    fill: #245d7d;
+}
+
+.cloud-right path {
+    stroke: url(#cloudGradient3);
+    opacity: 0.9;
+    fill: #245d7d;
+}
+
+
+/* 🔵 중앙 파란 구름 */
+.cloud-main {
+    width: clamp(120px, 18vw, 260px);
+    z-index: 3;
+    cursor: pointer;
+}
+
+/* 🎯 핵심 개선 */
+/* 공통 기반 */
+.cloud-text {
+    font-family: 'Roboto', sans-serif;
+    text-rendering: geometricPrecision;
+    pointer-events: all;
+    transition: opacity 0.6s ease;
+}
+
+.cloud-text.main {
+    fill: #1f5e80;
+    font-size: 6.5px;
+    font-weight: 700;
+
+    text-shadow: 
+        0 1px 1px rgba(0,0,0,0.2),
+        0 0 2px rgba(0,0,0,0.1);
+
+    paint-order: stroke;
+    stroke: rgba(255,255,255,0.15);
+    stroke-width: 0.5;
+
+    cursor: pointer;
+}
+.cloud-text.sub {
+    fill: #e6f4ff;              /* 밝은 색 → 배경 대비 */
+    font-size: 7px;            /* 살짝 키워서 읽기 쉽게 */
+    font-weight: 500;          /* 너무 두껍지 않게 */
+
+    text-shadow: 
+        0 1px 2px rgba(0,0,0,0.25);  /* 부드러운 그림자 */
+
+    paint-order: stroke;
+    stroke: rgba(0,0,0,0.25);  /* 밝은 텍스트라서 어두운 외곽선 */
+    stroke-width: 0.6;
+
+    letter-spacing: 0.3px;     /* 가독성 ↑ */
+    opacity: 0.95;
+}
+
+/* ⚫ 왼쪽 큰 구름 */
+.cloud-left {
+    width: clamp(180px, 28vw, 400px);
+    left: 10%;
+    transform: translateX(-20%) scaleX(-1);
+    z-index: 1;
+    overflow: hidden;
+}
+/* ⚫ 오른쪽 큰 구름 */
+.cloud-right {
+    width: clamp(180px, 28vw, 400px);
+    right: 10%;
+    transform: translateX(20%);
+    z-index: 2;
+    overflow: hidden;
+}
+.cloud-left svg,
+.cloud-right svg {
+    opacity: 0.9;
+    filter: brightness(0.9);
+}
+/* 숨김 */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.95);
+}
+/* 나타날 때 */
+.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+/* 🔴 텍스트 영역 */
+.text-box {
+    width: clamp(280px, 70vw, 900px);
+    height: 200px;
+    margin: 40px auto;
+    
+    transition: all 0.4s ease;
+}
+
+
+

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>로그인</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS 연결 -->
+  <link rel="stylesheet" href="login.css">
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+
+  <!-- Firebase 설정 -->
+  <script src="firebase-config.js"></script>
+</head>
+
+<body>
+  <a href="index.html" class="home-btn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <path d="M3 10L12 3L21 10"></path>
+    <path d="M5 10V21H19V10"></path>
+  </svg>
+  </a>
+  <div class="container">
+    
+    <!-- 회원가입 -->
+    <div class="box signup-box">
+      <h2>회원가입</h2>
+      <input id="signup-email" placeholder="이메일">
+      <input id="signup-password" type="password" placeholder="비밀번호">
+      <button onclick="signup()">회원가입</button>
+    </div>
+
+    <!-- 로그인 -->
+    <div class="box login-box">
+      <h2>로그인</h2>
+      <input id="login-email" placeholder="이메일">
+      <input id="login-password" type="password" placeholder="비밀번호">
+      <button onclick="login()">로그인</button>
+    </div>
+
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

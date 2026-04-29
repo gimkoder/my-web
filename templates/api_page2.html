@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>가까운 충전소 추천</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/api_page2.css') }}">
+</head>
+<body>
+
+<h1 class="title">내 위치 기준 가까운 충전소</h1>
+
+<div class="container">
+    <div id="result" class="card">
+        <p>데이터를 불러오는 중...</p>
+    </div>
+</div>
+    <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=518765025c077eafe6a6bde68a940e05&libraries=services&autoload=false"></script>
+    <script src="{{ url_for('static', filename='js/api_page2.js') }}"></script>
+</body>
+</html>

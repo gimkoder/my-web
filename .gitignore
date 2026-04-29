@@ -1,0 +1,7 @@
+.env
+.vscode/
+project.zip
+*.json
+venv1/
+node_modules/
+__pycache__/

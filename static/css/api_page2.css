@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1a1a1a, #2b2b2b);
+    color: #e2e8ee;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* 제목 */
+.title {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* 컨테이너 */
+.container {
+    width: clamp(320px, 70vw, 900px);
+    margin: 40px auto;
+}
+
+/* 카드 */
+.card {
+    background: rgba(40, 90, 120, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(127, 211, 255, 0.2);
+    box-shadow: 0 0 20px rgba(95, 191, 255, 0.15);
+}

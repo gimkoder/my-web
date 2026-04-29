@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>AI 상담</title>
+ <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+ <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+ <script src="firebase-config.js"></script>
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/page2.css') }}">
+</head>
+<body>
+ <div class="top-bar">
+   <p id="welcome-msg">로딩중...</p>
+   <button onclick="logout()">로그아웃</button>
+ </div>
+ <div class="chat-container">
+  <div class="chat-header">
+   <h1>AI 상담</h1>
+  </div>
+  <div class="chat-box" id="chatBox">
+   <div class="message ai">
+    안녕하세요! 무엇이든물어보세요
+</div>
+  </div>
+  <div class="chat-input-area">
+   <input
+    type="text"
+    id="userInput"
+    placeholder="메시지를입력하세요..."
+onkeydown="if(event.key==='Enter') sendMessage()"
+   />
+   <button onclick="sendMessage()">전송</button>
+  </div>
+ </div>
+ <script src="{{ url_for('static', filename='js/page2.js') }}"></script>
+ <script src="{{ url_for('static', filename='js/auto.js') }}"></script>
+</body>
+</html>
